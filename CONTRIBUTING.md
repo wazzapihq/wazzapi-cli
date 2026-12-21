@@ -46,3 +46,14 @@ Tests
 cli_test → cli.Run → httptest engine and httptest Hydra token endpoint
 spec_test → spec.Parse (embedded schema)
 ```
+
+## Release
+
+Push a `v*` tag. The `Release` workflow runs the tests, then GoReleaser builds archives for Linux, macOS, and Windows (`amd64`, `arm64`), writes `checksums.txt`, and publishes the GitHub release. `install.sh` installs the latest release.
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Keep the archive name `wazzapi_<version>_<os>_<arch>` in `.goreleaser.yaml`. `install.sh` and the README depend on it.

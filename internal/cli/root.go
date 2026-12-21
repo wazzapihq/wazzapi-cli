@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"time"
@@ -22,7 +23,19 @@ import (
 	"github.com/wazzapihq/wazzapi-cli/internal/spec"
 )
 
-var Version = "0.1.0"
+// Version is set by the release build (-ldflags -X). A `go install` build
+// reads the module version from the build info instead.
+var Version = ""
+
+func init() {
+	if Version != "" {
+		return
+	}
+	Version = "dev"
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		Version = strings.TrimPrefix(info.Main.Version, "v")
+	}
+}
 
 const DefaultBaseURL = "https://api.wazzapi.com"
 

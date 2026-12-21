@@ -21,13 +21,61 @@ wazzapi messages send --whatsapp-account-id <device-id> --phone-number 628123456
 
 ## Install
 
+### Install script (macOS and Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wazzapihq/wazzapi-cli/main/install.sh | sh
+```
+
+The script downloads the latest release for your OS and CPU, verifies it against `checksums.txt`, and installs `wazzapi` to `/usr/local/bin`, or to `~/.local/bin` when `/usr/local/bin` is not writable.
+
+| Variable | Purpose |
+| --- | --- |
+| `WAZZAPI_VERSION` | Install one release, for example `v0.1.0`. The default is the latest release. |
+| `WAZZAPI_INSTALL_DIR` | Install to this directory. |
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wazzapihq/wazzapi-cli/main/install.sh | WAZZAPI_VERSION=v0.1.0 WAZZAPI_INSTALL_DIR="$HOME/bin" sh
+```
+
+To read the script before you run it, download it first: `curl -fsSLO https://raw.githubusercontent.com/wazzapihq/wazzapi-cli/main/install.sh`.
+
+### Download a release with curl
+
+Each [release](https://github.com/wazzapihq/wazzapi-cli/releases) has archives for Linux, macOS, and Windows on `amd64` and `arm64`, plus `checksums.txt`. The archive name is `wazzapi_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows).
+
+```bash
+VERSION=0.1.0
+OS=linux      # linux or darwin
+ARCH=amd64    # amd64 or arm64
+
+curl -fsSLO "https://github.com/wazzapihq/wazzapi-cli/releases/download/v${VERSION}/wazzapi_${VERSION}_${OS}_${ARCH}.tar.gz"
+curl -fsSLO "https://github.com/wazzapihq/wazzapi-cli/releases/download/v${VERSION}/checksums.txt"
+grep " wazzapi_${VERSION}_${OS}_${ARCH}.tar.gz\$" checksums.txt | sha256sum -c -   # macOS: shasum -a 256 -c -
+tar -xzf "wazzapi_${VERSION}_${OS}_${ARCH}.tar.gz" wazzapi
+sudo install -m 0755 wazzapi /usr/local/bin/wazzapi
+```
+
+On Windows (PowerShell):
+
+```powershell
+$Version = "0.1.0"
+curl.exe -fsSLO "https://github.com/wazzapihq/wazzapi-cli/releases/download/v$Version/wazzapi_${Version}_windows_amd64.zip"
+Expand-Archive "wazzapi_${Version}_windows_amd64.zip" -DestinationPath "$env:LOCALAPPDATA\wazzapi"
+# Add $env:LOCALAPPDATA\wazzapi to your PATH
+```
+
+### Go
+
 With Go 1.24 or later:
 
 ```bash
 go install github.com/wazzapihq/wazzapi-cli/cmd/wazzapi@latest
 ```
 
-Make sure `$(go env GOPATH)/bin` is on your `PATH`. Check the install:
+Make sure `$(go env GOPATH)/bin` is on your `PATH`.
+
+### Check the install
 
 ```bash
 wazzapi --version
