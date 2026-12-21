@@ -97,7 +97,15 @@ wazzapi auth login
 
 The CLI opens the WazzAPI consent page in your browser. Sign in, pick a workspace, and approve the permissions. The CLI saves the session and refreshes it for you.
 
-Add `--no-open` to print the login URL instead of opening a browser. The browser must reach `http://127.0.0.1` on the machine that runs the CLI. On a remote server or over SSH, use an API key.
+Add `--no-open` to print the login URL instead of opening a browser. The browser must reach `http://127.0.0.1` on the machine that runs the CLI.
+
+On a remote server or over SSH, log in with a device code:
+
+```sh
+wazzapi auth login --device
+```
+
+The CLI prints a URL and a code such as `ABCD-EFGH`. Open the URL on any device, confirm that the code matches, then choose a workspace. The CLI saves the token when you approve. The CLI selects the device code automatically in an SSH session or on Linux without a display. Pass `--device=false` to force the browser login. Never enter a code that someone else sent you.
 
 ### 2. Or use an API key
 

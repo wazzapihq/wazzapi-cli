@@ -5,7 +5,13 @@ package auth
 // (RFC 7591), so a client that the stale-client cleanup job removed never
 // breaks login. The redirect URI is http://127.0.0.1/callback. Hydra matches
 // loopback redirect URIs on any port (RFC 8252, section 7.3), so each login
-// listens on a free port. Authorization code with PKCE S256 is the only grant.
+// listens on a free port. The loopback login uses authorization code with
+// PKCE S256.
+//
+// Headless machines use the device authorization grant (RFC 8628) instead.
+// The CLI shows a short user code. The user enters it on the apps/ui page
+// /oauth/device on any device, then passes the normal login and consent
+// pages. The CLI polls the token endpoint until the user finishes.
 //
 // The client registers with the API base URL as its only audience and asks
 // for that audience. Hydra checks the granted audience against the client
@@ -36,6 +42,7 @@ const (
 	callbackPath  = "/callback"
 	clientName    = "WazzAPI CLI"
 	loginTimeout  = 5 * time.Minute
+	deviceGrant   = "urn:ietf:params:oauth:grant-type:device_code"
 )
 
 var ErrInvalidGrant = errors.New("the OAuth session expired or was revoked")
@@ -46,6 +53,8 @@ type Metadata struct {
 	TokenEndpoint         string `json:"token_endpoint"`
 	RegistrationEndpoint  string `json:"registration_endpoint"`
 	RevocationEndpoint    string `json:"revocation_endpoint"`
+	// DeviceAuthorizationEndpoint is empty when the server has no RFC 8628 support.
+	DeviceAuthorizationEndpoint string `json:"device_authorization_endpoint"`
 }
 
 type Token struct {
@@ -93,7 +102,7 @@ func (c OAuthClient) Register(ctx context.Context, meta Metadata, scopes, audien
 	payload, _ := json.Marshal(map[string]any{
 		"client_name":                clientName,
 		"redirect_uris":              []string{"http://127.0.0.1" + callbackPath},
-		"grant_types":                []string{"authorization_code", "refresh_token"},
+		"grant_types":                []string{"authorization_code", "refresh_token", deviceGrant},
 		"response_types":             []string{"code"},
 		"token_endpoint_auth_method": "none",
 		"scope":                      scopes,
@@ -210,6 +219,86 @@ func (c OAuthClient) Login(ctx context.Context, meta Metadata, clientID string, 
 			"client_id":     {clientID},
 			"code_verifier": {verifier},
 		})
+	}
+}
+
+type DeviceCode struct {
+	DeviceCode              string `json:"device_code"`
+	UserCode                string `json:"user_code"`
+	VerificationURI         string `json:"verification_uri"`
+	VerificationURIComplete string `json:"verification_uri_complete"`
+	ExpiresIn               int    `json:"expires_in"`
+	Interval                int    `json:"interval"`
+}
+
+type DeviceOptions struct {
+	Scopes   string
+	Audience string
+	// Prompt receives the user code and the verification URLs. The caller prints them.
+	Prompt func(DeviceCode)
+	// PollStep is the shortest poll interval and the slow_down increment.
+	// Zero means the RFC 8628 value of 5s. Tests set a small value.
+	PollStep time.Duration
+}
+
+// DeviceLogin runs the device authorization grant (RFC 8628, sections 3.1-3.5).
+func (c OAuthClient) DeviceLogin(ctx context.Context, meta Metadata, clientID string, opts DeviceOptions) (Token, error) {
+	if meta.DeviceAuthorizationEndpoint == "" {
+		return Token{}, fmt.Errorf("OAuth server %s does not support device login; log in in a browser or use --with-token", meta.Issuer)
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, meta.DeviceAuthorizationEndpoint, strings.NewReader(url.Values{
+		"client_id": {clientID},
+		"scope":     {opts.Scopes},
+		"audience":  {opts.Audience},
+	}.Encode()))
+	if err != nil {
+		return Token{}, err
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	var code DeviceCode
+	if err := c.doJSON(req, &code); err != nil {
+		return Token{}, fmt.Errorf("request device code: %w", err)
+	}
+	if code.DeviceCode == "" || code.UserCode == "" {
+		return Token{}, errors.New("device authorization response has no device_code or user_code")
+	}
+	if opts.Prompt != nil {
+		opts.Prompt(code)
+	}
+
+	step := opts.PollStep
+	if step <= 0 {
+		step = 5 * time.Second
+	}
+	interval := max(time.Duration(code.Interval)*time.Second, step)
+	expiresIn := time.Duration(code.ExpiresIn) * time.Second
+	if expiresIn <= 0 {
+		expiresIn = loginTimeout
+	}
+	ctx, cancel := context.WithTimeout(ctx, expiresIn)
+	defer cancel()
+	form := url.Values{"grant_type": {deviceGrant}, "device_code": {code.DeviceCode}, "client_id": {clientID}}
+	for {
+		select {
+		case <-ctx.Done():
+			return Token{}, fmt.Errorf("device login did not finish: %w", ctx.Err())
+		case <-time.After(interval):
+		}
+		tok, err := c.token(ctx, meta.TokenEndpoint, form)
+		var oauthErr *oauthError
+		switch {
+		case err == nil:
+			return tok, nil
+		case errors.As(err, &oauthErr) && oauthErr.Code == "authorization_pending":
+		case errors.As(err, &oauthErr) && oauthErr.Code == "slow_down":
+			interval += step
+		case errors.As(err, &oauthErr) && oauthErr.Code == "access_denied":
+			return Token{}, errors.New("device login was denied in the browser")
+		case errors.As(err, &oauthErr) && oauthErr.Code == "expired_token":
+			return Token{}, errors.New("the device code expired; run the login again")
+		default:
+			return Token{}, err
+		}
 	}
 }
 

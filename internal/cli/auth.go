@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"runtime"
 	"strings"
 	"time"
 
@@ -23,7 +24,7 @@ func (a *app) authCommand() *cobra.Command {
 
 func (a *app) loginCommand() *cobra.Command {
 	var issuer, scopes, audience string
-	var noOpen, withToken bool
+	var noOpen, withToken, device bool
 	cmd := &cobra.Command{
 		Use:   "login",
 		Short: "Log in with OAuth 2.1 in the browser, or save an API key",
@@ -32,6 +33,10 @@ func (a *app) loginCommand() *cobra.Command {
 By default the command opens the WazzAPI consent page in the browser. Pick a
 workspace there and approve the permissions. The CLI receives an OAuth 2.1
 access token and a refresh token from Ory Hydra.
+
+On SSH sessions and machines without a display, the command uses a device
+code instead. Open the printed URL on any device, confirm the code, and
+approve. --device forces the device code; --device=false forces the browser.
 
 Use --with-token to save an API key read from stdin instead:
 
@@ -69,14 +74,30 @@ Use --with-token to save an API key read from stdin instead:
 			if err != nil {
 				return err
 			}
-			tok, err := client.Login(cmd.Context(), meta, clientID, auth.LoginOptions{
-				Scopes:   scopes,
-				Audience: audience,
-				NoOpen:   noOpen,
-				Prompt: func(authURL string) {
-					fmt.Fprintf(a.io.Err, "Open this URL to log in, then choose a workspace:\n\n  %s\n\nWaiting for the browser...\n", authURL)
-				},
-			})
+			if !cmd.Flags().Changed("device") && headless() {
+				device = true
+				fmt.Fprintln(a.io.Err, "No local browser detected (SSH session or no display). Using a device code; pass --device=false to use the browser.")
+			}
+			var tok auth.Token
+			if device {
+				tok, err = client.DeviceLogin(cmd.Context(), meta, clientID, auth.DeviceOptions{
+					Scopes:   scopes,
+					Audience: audience,
+					Prompt: func(code auth.DeviceCode) {
+						fmt.Fprintf(a.io.Err, "On any device, open:\n\n  %s\n\nConfirm this code, then choose a workspace:\n\n  %s\n\nWaiting for approval...\n",
+							firstNonEmpty(code.VerificationURIComplete, code.VerificationURI), formatUserCode(code.UserCode))
+					},
+				})
+			} else {
+				tok, err = client.Login(cmd.Context(), meta, clientID, auth.LoginOptions{
+					Scopes:   scopes,
+					Audience: audience,
+					NoOpen:   noOpen,
+					Prompt: func(authURL string) {
+						fmt.Fprintf(a.io.Err, "Open this URL to log in, then choose a workspace:\n\n  %s\n\nWaiting for the browser...\n", authURL)
+					},
+				})
+			}
 			if err != nil {
 				return authError{err}
 			}
@@ -95,7 +116,25 @@ Use --with-token to save an API key read from stdin instead:
 	cmd.Flags().StringVar(&audience, "audience", "", "token audience to request (default: the API base URL)")
 	cmd.Flags().BoolVar(&noOpen, "no-open", false, "print the login URL and do not open a browser")
 	cmd.Flags().BoolVar(&withToken, "with-token", false, "read an API key from stdin and save it")
+	cmd.Flags().BoolVar(&device, "device", false, "log in with a one-time code on another device (default on SSH and headless machines)")
 	return cmd
+}
+
+// headless reports a session where a local browser cannot reach the loopback
+// callback: an SSH session, or Linux without an X11 or Wayland display.
+func headless() bool {
+	if os.Getenv("SSH_CONNECTION") != "" || os.Getenv("SSH_TTY") != "" {
+		return true
+	}
+	return runtime.GOOS == "linux" && os.Getenv("DISPLAY") == "" && os.Getenv("WAYLAND_DISPLAY") == ""
+}
+
+// formatUserCode splits an 8-character user code as ABCD-EFGH for reading.
+func formatUserCode(code string) string {
+	if len(code) != 8 {
+		return code
+	}
+	return code[:4] + "-" + code[4:]
 }
 
 // saveProfile changes one profile and records --base-url in it when given.
