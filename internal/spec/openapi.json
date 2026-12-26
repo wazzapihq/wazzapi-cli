@@ -4170,6 +4170,20 @@
         "type": "null"
        }
       ],
+      "description": "Reaction aggregate for the message. When present, contains `counts` (emoji -> total count), `mine` (current device's emoji or null), and optional `by_sender` (sender phone/LID or `__me__` -> emoji).",
+      "examples": [
+       {
+        "by_sender": {
+         "6281234567890": "\ud83d\udc4d",
+         "__me__": "\u2764\ufe0f"
+        },
+        "counts": {
+         "\u2764\ufe0f": 1,
+         "\ud83d\udc4d": 1
+        },
+        "mine": "\u2764\ufe0f"
+       }
+      ],
       "title": "Reactions"
      },
      "read_at": {
@@ -5058,6 +5072,258 @@
      "name"
     ],
     "title": "CreateGroupResponseModel",
+    "type": "object"
+   },
+   "CredentialCreateRequest": {
+    "properties": {
+     "credential_type": {
+      "title": "Credential Type",
+      "type": "string"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "provider": {
+      "default": "custom",
+      "title": "Provider",
+      "type": "string"
+     },
+     "public_config": {
+      "additionalProperties": true,
+      "title": "Public Config",
+      "type": "object"
+     },
+     "secrets": {
+      "additionalProperties": true,
+      "title": "Secrets",
+      "type": "object"
+     }
+    },
+    "required": [
+     "name",
+     "credential_type"
+    ],
+    "title": "CredentialCreateRequest",
+    "type": "object"
+   },
+   "CredentialListResponse": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/CredentialResponse"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "CredentialListResponse",
+    "type": "object"
+   },
+   "CredentialResponse": {
+    "properties": {
+     "account_label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account Label"
+     },
+     "connection_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Connection Status"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "credential_type": {
+      "title": "Credential Type",
+      "type": "string"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "last_used_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used At"
+     },
+     "masked_hints": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Masked Hints",
+      "type": "object"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "public_config": {
+      "additionalProperties": true,
+      "title": "Public Config",
+      "type": "object"
+     },
+     "secret_keys": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Secret Keys",
+      "type": "array"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "organization_id",
+     "name",
+     "credential_type",
+     "provider",
+     "description",
+     "public_config",
+     "secret_keys",
+     "masked_hints",
+     "account_label",
+     "connection_status",
+     "last_used_at",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "CredentialResponse",
+    "type": "object"
+   },
+   "CredentialUpdateRequest": {
+    "properties": {
+     "description": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "provider": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provider"
+     },
+     "public_config": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Public Config"
+     },
+     "secrets": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Secrets"
+     }
+    },
+    "title": "CredentialUpdateRequest",
     "type": "object"
    },
    "DeviceItem": {
@@ -7405,6 +7671,24 @@
     "title": "MessageStatsResponse",
     "type": "object"
    },
+   "NodeCatalogResponse": {
+    "description": "Node catalog response.",
+    "properties": {
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "NodeCatalogResponse",
+    "type": "object"
+   },
    "OrgWebhookEventListItem": {
     "description": "Event item for org-wide listing \u2014 includes webhook context.",
     "properties": {
@@ -8730,6 +9014,31 @@
      }
     ]
    },
+   "PublicMessageReactionWebhook": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/PublicWebhookEnvelope"
+     },
+     {
+      "properties": {
+       "data": {
+        "$ref": "#/components/schemas/PublicWebhookReactionData"
+       },
+       "event_type": {
+        "enum": [
+         "message.reaction"
+        ],
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_type",
+       "data"
+      ],
+      "type": "object"
+     }
+    ]
+   },
    "PublicMessageReadWebhook": {
     "allOf": [
      {
@@ -9149,6 +9458,140 @@
      "message_type",
      "whatsapp_account_id"
     ],
+    "type": "object"
+   },
+   "PublicWebhookReactionData": {
+    "description": "Payload delivered when a contact adds, changes, or removes an emoji reaction on a WhatsApp message.",
+    "properties": {
+     "account_name": {
+      "nullable": true,
+      "type": "string"
+     },
+     "action": {
+      "description": "`added` when setting/changing a reaction; `removed` when cleared.",
+      "enum": [
+       "added",
+       "removed"
+      ],
+      "type": "string"
+     },
+     "chat_jid": {
+      "description": "WhatsApp chat JID (1:1 or group).",
+      "nullable": true,
+      "type": "string"
+     },
+     "chat_type": {
+      "enum": [
+       "individual",
+       "group"
+      ],
+      "type": "string"
+     },
+     "conversation_id": {
+      "description": "Shared-inbox conversation identifier when resolved.",
+      "format": "uuid",
+      "nullable": true,
+      "type": "string"
+     },
+     "device_id": {
+      "description": "WhatsApp device identifier inside Wazzapi.",
+      "format": "uuid",
+      "type": "string"
+     },
+     "emoji": {
+      "description": "Reaction emoji, or empty string when action is `removed`.",
+      "type": "string"
+     },
+     "group_jid": {
+      "nullable": true,
+      "type": "string"
+     },
+     "phone_number": {
+      "description": "Alias of sender matching other Wazzapi message events.",
+      "type": "string"
+     },
+     "phone_resolved": {
+      "type": "boolean"
+     },
+     "reaction_message_id": {
+      "nullable": true,
+      "type": "string"
+     },
+     "sender": {
+      "description": "Resolved sender phone number (or LID digits when phone_resolved is false).",
+      "type": "string"
+     },
+     "sender_lid": {
+      "nullable": true,
+      "type": "string"
+     },
+     "sender_name": {
+      "nullable": true,
+      "type": "string"
+     },
+     "target_direction": {
+      "enum": [
+       "inbound",
+       "outbound"
+      ],
+      "nullable": true,
+      "type": "string"
+     },
+     "target_message_id": {
+      "description": "Internal Wazzapi message UUID when the target message is stored locally.",
+      "format": "uuid",
+      "nullable": true,
+      "type": "string"
+     },
+     "target_whatsapp_message_id": {
+      "description": "WhatsApp provider ID of the reacted message.",
+      "nullable": true,
+      "type": "string"
+     },
+     "timestamp": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "whatsapp_account_id": {
+      "description": "Alias of device_id for consistency with other message webhooks.",
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_id",
+     "whatsapp_account_id",
+     "sender",
+     "target_whatsapp_message_id",
+     "emoji",
+     "action",
+     "timestamp"
+    ],
+    "type": "object"
+   },
+   "PublishWorkflowResponse": {
+    "description": "Result of publishing a workflow draft.",
+    "properties": {
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     },
+     "workflow": {
+      "$ref": "#/components/schemas/WorkflowResponse"
+     }
+    },
+    "required": [
+     "workflow",
+     "version"
+    ],
+    "title": "PublishWorkflowResponse",
     "type": "object"
    },
    "PullEventBatchResponse": {
@@ -11110,7 +11553,7 @@
      },
      "url": {
       "maxLength": 512,
-      "minLength": 1,
+      "pattern": "^https?://",
       "title": "Url",
       "type": "string"
      }
@@ -11458,7 +11901,7 @@
       "anyOf": [
        {
         "maxLength": 512,
-        "minLength": 1,
+        "pattern": "^https?://",
         "type": "string"
        },
        {
@@ -11469,6 +11912,1060 @@
      }
     },
     "title": "WebhookUpdateRequest",
+    "type": "object"
+   },
+   "WorkflowCreateRequest": {
+    "description": "Create workflow request.",
+    "properties": {
+     "definition": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Definition"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "priority": {
+      "default": 100,
+      "title": "Priority",
+      "type": "integer"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "enum": [
+         "draft",
+         "active",
+         "paused",
+         "archived"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "trigger_type": {
+      "default": "manual",
+      "enum": [
+       "whatsapp_inbound",
+       "conversation_created",
+       "label_added",
+       "webhook",
+       "manual"
+      ],
+      "title": "Trigger Type",
+      "type": "string"
+     },
+     "whatsapp_account_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Whatsapp Account Id"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "WorkflowCreateRequest",
+    "type": "object"
+   },
+   "WorkflowHookResponse": {
+    "description": "Public workflow webhook trigger response.",
+    "properties": {
+     "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+     },
+     "success": {
+      "title": "Success",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "success",
+     "run_id"
+    ],
+    "title": "WorkflowHookResponse",
+    "type": "object"
+   },
+   "WorkflowListResponse": {
+    "description": "Paginated workflow list response.",
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/WorkflowResponse"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "limit": {
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "title": "Offset",
+      "type": "integer"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "total",
+     "limit",
+     "offset"
+    ],
+    "title": "WorkflowListResponse",
+    "type": "object"
+   },
+   "WorkflowResponse": {
+    "description": "Workflow detail response.",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "title": "Definition",
+      "type": "object"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+     },
+     "priority": {
+      "title": "Priority",
+      "type": "integer"
+     },
+     "published_version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Published Version"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "trigger_type": {
+      "title": "Trigger Type",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     },
+     "webhook_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Webhook Token"
+     },
+     "whatsapp_account_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Whatsapp Account Id"
+     }
+    },
+    "required": [
+     "id",
+     "organization_id",
+     "whatsapp_account_id",
+     "name",
+     "description",
+     "status",
+     "trigger_type",
+     "definition",
+     "published_version",
+     "webhook_token",
+     "priority",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "WorkflowResponse",
+    "type": "object"
+   },
+   "WorkflowRunDetailResponse": {
+    "description": "Workflow run and ordered step trace.",
+    "properties": {
+     "run": {
+      "$ref": "#/components/schemas/WorkflowRunItem"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/WorkflowStepRunItem"
+      },
+      "title": "Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "run",
+     "steps"
+    ],
+    "title": "WorkflowRunDetailResponse",
+    "type": "object"
+   },
+   "WorkflowRunItem": {
+    "description": "Workflow run response.",
+    "properties": {
+     "contact_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Id"
+     },
+     "context": {
+      "additionalProperties": true,
+      "title": "Context",
+      "type": "object"
+     },
+     "conversation_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversation Id"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "current_node_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current Node Id"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "lease_expires_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lease Expires At"
+     },
+     "nesting_depth": {
+      "title": "Nesting Depth",
+      "type": "integer"
+     },
+     "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+     },
+     "output": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Output"
+     },
+     "parent_node_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Node Id"
+     },
+     "parent_run_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Run Id"
+     },
+     "resume_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resume At"
+     },
+     "sent_outbound_reply": {
+      "title": "Sent Outbound Reply",
+      "type": "boolean"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "step_count": {
+      "title": "Step Count",
+      "type": "integer"
+     },
+     "trigger_ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trigger Ref"
+     },
+     "trigger_type": {
+      "title": "Trigger Type",
+      "type": "string"
+     },
+     "waiting_for": {
+      "title": "Waiting For",
+      "type": "string"
+     },
+     "whatsapp_account_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Whatsapp Account Id"
+     },
+     "workflow_id": {
+      "format": "uuid",
+      "title": "Workflow Id",
+      "type": "string"
+     },
+     "workflow_version": {
+      "title": "Workflow Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "organization_id",
+     "workflow_id",
+     "workflow_version",
+     "parent_run_id",
+     "parent_node_id",
+     "nesting_depth",
+     "whatsapp_account_id",
+     "conversation_id",
+     "contact_id",
+     "trigger_type",
+     "trigger_ref",
+     "status",
+     "current_node_id",
+     "waiting_for",
+     "resume_at",
+     "lease_expires_at",
+     "context",
+     "output",
+     "sent_outbound_reply",
+     "step_count",
+     "error_message",
+     "started_at",
+     "finished_at",
+     "created_at"
+    ],
+    "title": "WorkflowRunItem",
+    "type": "object"
+   },
+   "WorkflowRunListResponse": {
+    "description": "Paginated workflow run list response.",
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/WorkflowRunItem"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "limit": {
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "title": "Offset",
+      "type": "integer"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "total",
+     "limit",
+     "offset"
+    ],
+    "title": "WorkflowRunListResponse",
+    "type": "object"
+   },
+   "WorkflowStepRunItem": {
+    "description": "Workflow step run response.",
+    "properties": {
+     "branch_taken": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Taken"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "input_snapshot": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Input Snapshot"
+     },
+     "latency_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latency Ms"
+     },
+     "node_id": {
+      "title": "Node Id",
+      "type": "string"
+     },
+     "node_label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Node Label"
+     },
+     "node_type": {
+      "title": "Node Type",
+      "type": "string"
+     },
+     "organization_id": {
+      "format": "uuid",
+      "title": "Organization Id",
+      "type": "string"
+     },
+     "output_snapshot": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Output Snapshot"
+     },
+     "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+     },
+     "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "step_index": {
+      "title": "Step Index",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "organization_id",
+     "run_id",
+     "step_index",
+     "node_id",
+     "node_type",
+     "node_label",
+     "status",
+     "branch_taken",
+     "input_snapshot",
+     "output_snapshot",
+     "error_message",
+     "latency_ms",
+     "started_at",
+     "finished_at"
+    ],
+    "title": "WorkflowStepRunItem",
+    "type": "object"
+   },
+   "WorkflowTemplateItem": {
+    "description": "Starter workflow template.",
+    "properties": {
+     "category": {
+      "default": "general",
+      "title": "Category",
+      "type": "string"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "title": "Definition",
+      "type": "object"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "tags": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+     },
+     "trigger_type": {
+      "title": "Trigger Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "description",
+     "trigger_type",
+     "definition"
+    ],
+    "title": "WorkflowTemplateItem",
+    "type": "object"
+   },
+   "WorkflowTemplateListResponse": {
+    "description": "Starter workflow template list response.",
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/WorkflowTemplateItem"
+      },
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "WorkflowTemplateListResponse",
+    "type": "object"
+   },
+   "WorkflowTestRequest": {
+    "description": "Synchronous dry-run simulator request.",
+    "properties": {
+     "contact": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact"
+     },
+     "conversation": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversation"
+     },
+     "inbound_text": {
+      "anyOf": [
+       {
+        "maxLength": 4096,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inbound Text"
+     },
+     "messages": {
+      "anyOf": [
+       {
+        "items": {
+         "maxLength": 4096,
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Messages"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Payload"
+     }
+    },
+    "title": "WorkflowTestRequest",
+    "type": "object"
+   },
+   "WorkflowTestResponse": {
+    "description": "Synchronous dry-run simulator response.",
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "executed_node_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Executed Node Ids",
+      "type": "array"
+     },
+     "final_status": {
+      "title": "Final Status",
+      "type": "string"
+     },
+     "outbound_messages": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Outbound Messages",
+      "type": "array"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/WorkflowTestStep"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "variables": {
+      "additionalProperties": true,
+      "title": "Variables",
+      "type": "object"
+     }
+    },
+    "required": [
+     "final_status",
+     "steps",
+     "outbound_messages",
+     "variables",
+     "executed_node_ids"
+    ],
+    "title": "WorkflowTestResponse",
+    "type": "object"
+   },
+   "WorkflowTestStep": {
+    "description": "One simulated node execution.",
+    "properties": {
+     "branch_taken": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Taken"
+     },
+     "depth": {
+      "default": 0,
+      "title": "Depth",
+      "type": "integer"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "input": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Input"
+     },
+     "node_id": {
+      "title": "Node Id",
+      "type": "string"
+     },
+     "node_label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Node Label"
+     },
+     "node_type": {
+      "title": "Node Type",
+      "type": "string"
+     },
+     "output": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Output"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "step_index": {
+      "title": "Step Index",
+      "type": "integer"
+     },
+     "workflow_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Workflow Id"
+     }
+    },
+    "required": [
+     "step_index",
+     "node_id",
+     "node_type",
+     "status"
+    ],
+    "title": "WorkflowTestStep",
+    "type": "object"
+   },
+   "WorkflowUpdateRequest": {
+    "description": "Partial workflow update request.",
+    "properties": {
+     "definition": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Definition"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "priority": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Priority"
+     },
+     "trigger_type": {
+      "anyOf": [
+       {
+        "enum": [
+         "whatsapp_inbound",
+         "conversation_created",
+         "label_added",
+         "webhook",
+         "manual"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trigger Type"
+     },
+     "whatsapp_account_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Whatsapp Account Id"
+     }
+    },
+    "title": "WorkflowUpdateRequest",
     "type": "object"
    }
   }
@@ -23037,6 +24534,1330 @@
      "webhooks"
     ]
    }
+  },
+  "/api/v1/workflows": {
+   "get": {
+    "description": "List workflows for the authenticated organization.",
+    "operationId": "list_workflows_api_v1_workflows_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "trigger_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Trigger Type"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowListResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Workflows",
+    "tags": [
+     "workflows"
+    ]
+   },
+   "post": {
+    "description": "Create a workflow draft.",
+    "operationId": "create_workflow_api_v1_workflows_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkflowCreateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Workflow",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/credentials": {
+   "get": {
+    "description": "List encrypted credentials for the organization (masked hints only, never plaintext).",
+    "operationId": "list_credentials_api_v1_workflows_credentials_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "provider",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Provider"
+      }
+     },
+     {
+      "in": "query",
+      "name": "credential_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Credential Type"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CredentialListResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Credentials",
+    "tags": [
+     "workflow-credentials"
+    ]
+   },
+   "post": {
+    "description": "Create a new AES-256-GCM encrypted workflow credential.",
+    "operationId": "create_credential_api_v1_workflows_credentials_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CredentialCreateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CredentialResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Credential",
+    "tags": [
+     "workflow-credentials"
+    ]
+   }
+  },
+  "/api/v1/workflows/credentials/{credential_id}": {
+   "delete": {
+    "operationId": "delete_credential_api_v1_workflows_credentials__credential_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "credential_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Credential Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Credential",
+    "tags": [
+     "workflow-credentials"
+    ]
+   },
+   "get": {
+    "operationId": "get_credential_api_v1_workflows_credentials__credential_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "credential_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Credential Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CredentialResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Credential",
+    "tags": [
+     "workflow-credentials"
+    ]
+   },
+   "patch": {
+    "description": "Update metadata and optionally rotate/merge secret fields.",
+    "operationId": "update_credential_api_v1_workflows_credentials__credential_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "credential_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Credential Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CredentialUpdateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CredentialResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Credential",
+    "tags": [
+     "workflow-credentials"
+    ]
+   }
+  },
+  "/api/v1/workflows/hooks/{token}": {
+   "post": {
+    "description": "Public webhook trigger for active published webhook workflows.",
+    "operationId": "trigger_workflow_hook_api_v1_workflows_hooks__token__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "token",
+      "required": true,
+      "schema": {
+       "title": "Token",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowHookResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Trigger Workflow Hook",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/node-catalog": {
+   "get": {
+    "description": "Return node metadata for the builder UI, with one node per enabled integration.",
+    "operationId": "get_node_catalog_api_v1_workflows_node_catalog_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NodeCatalogResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Node Catalog",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/templates": {
+   "get": {
+    "description": "Return starter workflow templates.",
+    "operationId": "get_workflow_templates_api_v1_workflows_templates_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowTemplateListResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Workflow Templates",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}": {
+   "delete": {
+    "description": "Delete a workflow, its versions, runs, and step traces.",
+    "operationId": "delete_workflow_api_v1_workflows__workflow_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Workflow",
+    "tags": [
+     "workflows"
+    ]
+   },
+   "get": {
+    "description": "Get one workflow.",
+    "operationId": "get_workflow_api_v1_workflows__workflow_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Workflow",
+    "tags": [
+     "workflows"
+    ]
+   },
+   "patch": {
+    "description": "Update editable workflow draft fields.",
+    "operationId": "update_workflow_api_v1_workflows__workflow_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkflowUpdateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Workflow",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/activate": {
+   "post": {
+    "description": "Activate a published workflow.",
+    "operationId": "activate_workflow_api_v1_workflows__workflow_id__activate_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Activate Workflow",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/pause": {
+   "post": {
+    "description": "Pause an active workflow.",
+    "operationId": "pause_workflow_api_v1_workflows__workflow_id__pause_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pause Workflow",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/publish": {
+   "post": {
+    "description": "Validate and publish the current draft as an immutable version.",
+    "operationId": "publish_workflow_api_v1_workflows__workflow_id__publish_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PublishWorkflowResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Publish Workflow",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/runs": {
+   "get": {
+    "description": "List workflow runs newest first.",
+    "operationId": "list_workflow_runs_api_v1_workflows__workflow_id__runs_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "conversation_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Conversation Id"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowRunListResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Workflow Runs",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/runs/{run_id}": {
+   "get": {
+    "description": "Get a workflow run and its ordered step trace.",
+    "operationId": "get_workflow_run_api_v1_workflows__workflow_id__runs__run_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Run Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowRunDetailResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Workflow Run",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/runs/{run_id}/cancel": {
+   "post": {
+    "description": "Cancel a queued, running, or waiting run.",
+    "operationId": "cancel_workflow_run_api_v1_workflows__workflow_id__runs__run_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Run Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowRunItem"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Workflow Run",
+    "tags": [
+     "workflows"
+    ]
+   }
+  },
+  "/api/v1/workflows/{workflow_id}/test": {
+   "post": {
+    "description": "Run a synchronous dry-run without live external side effects.",
+    "operationId": "test_workflow_api_v1_workflows__workflow_id__test_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "workflow_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Workflow Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkflowTestRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkflowTestResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Test Workflow",
+    "tags": [
+     "workflows"
+    ]
+   }
   }
  },
  "tags": [
@@ -23409,6 +26230,101 @@
      }
     },
     "summary": "Outbound message failed",
+    "tags": [
+     "Incoming webhooks"
+    ]
+   }
+  },
+  "message.reaction": {
+   "post": {
+    "description": "Wazzapi sends this POST request to your configured endpoint when `message.reaction` occurs. Delivery expects a 2xx response within 30 seconds. Non-2xx responses or timeouts are retried with backoff at 1 minute, 5 minutes, 15 minutes, 30 minutes, 1 hour, 2 hours, 4 hours, 8 hours, and 24 hours.",
+    "parameters": [
+     {
+      "description": "HMAC-SHA256 signature of the raw request body using your webhook secret. Verify the exact body bytes before parsing JSON.",
+      "in": "header",
+      "name": "X-Wazzapi-Signature",
+      "required": true,
+      "schema": {
+       "example": "sha256=4e710b7fb7f5fa8ef4c8c9c7c4a28d9f6d8eb83ca8012f1d64d0170dc0f7f7d4",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Webhook event type for quick routing before inspecting the JSON payload.",
+      "in": "header",
+      "name": "X-Wazzapi-Event",
+      "required": true,
+      "schema": {
+       "example": "message.received",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Stable delivery attempt identifier that you can use for idempotency and tracing.",
+      "in": "header",
+      "name": "X-Wazzapi-Event-ID",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "examples": {
+        "message_reaction": {
+         "summary": "Incoming emoji reaction on a message",
+         "value": {
+          "data": {
+           "account_name": "Support Device",
+           "action": "added",
+           "chat_jid": "6281234567890@s.whatsapp.net",
+           "chat_type": "individual",
+           "conversation_id": "2c8c9c7c-4a28-4d9f-8d8e-b83ca8012f1d",
+           "device_id": "c053d8ef-6c19-4ecb-9cc5-a4a64be79d92",
+           "emoji": "\ud83d\udc4d",
+           "group_jid": null,
+           "phone_number": "6281234567890",
+           "phone_resolved": true,
+           "reaction_message_id": "3EB0REACT1234567890",
+           "sender": "6281234567890",
+           "sender_lid": null,
+           "sender_name": "Budi",
+           "target_direction": "outbound",
+           "target_message_id": "5c2d9f7b-41c8-4c5c-96f9-89a99322c4f8",
+           "target_whatsapp_message_id": "wamid.HBgMNjI4MTIzNDU2Nzg5MAUCABEYEjM3RkY2RjQ0RjU2ODg3NwA=",
+           "timestamp": "2026-04-26T10:21:05+00:00",
+           "whatsapp_account_id": "c053d8ef-6c19-4ecb-9cc5-a4a64be79d92"
+          },
+          "event_type": "message.reaction",
+          "id": "e4a92c11-7d5b-42b0-9f12-2d4f0a8b6c3e",
+          "organization_id": "0f1d6e38-d6bc-49be-9c39-1fcf2f946d7e",
+          "timestamp": "2026-04-26T10:21:05Z",
+          "webhook_id": "a17d6351-d8f6-4cd8-ae0e-fce090afdb8f"
+         }
+        }
+       },
+       "schema": {
+        "$ref": "#/components/schemas/PublicMessageReactionWebhook"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Acknowledge delivery. Any 2xx response marks the attempt as successful."
+     },
+     "202": {
+      "description": "Accepted for asynchronous processing on your side."
+     },
+     "204": {
+      "description": "No-content acknowledgement."
+     }
+    },
+    "summary": "Incoming emoji reaction on a message",
     "tags": [
      "Incoming webhooks"
     ]
